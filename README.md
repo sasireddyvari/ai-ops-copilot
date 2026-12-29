@@ -2,7 +2,9 @@
 
 An incident-triage reference application for operational signal extraction, knowledge retrieval, SLA risk scoring and recommended next actions. It uses synthetic incident data and supports offline execution.
 
-## Components
+**Status:** Application reference prototype.
+
+## Core capabilities
 
 - FastAPI backend
 - Streamlit front end
@@ -12,7 +14,7 @@ An incident-triage reference application for operational signal extraction, know
 - Synthetic but realistic telecom / IT operations data
 - Tests for the core logic
 
-## What the copilot does
+## Problem and approach
 
 Given an incident, ticket, alarm burst, or noisy operational summary, the system:
 
@@ -38,6 +40,10 @@ flowchart LR
   F --> I[JSON API]
 ```
 
+## Advantages and trade-offs
+
+Rule-based signal extraction and SLA scoring are separated from response composition. The default responder works without a model call, while an optional local model can compose responses. Retrieval and severity estimates are based on demo data and rules, not validated incident outcomes.
+
 ## Repository structure
 
 - `src/agentic_ops_copilot/engine.py` - core orchestration and analysis
@@ -49,7 +55,7 @@ flowchart LR
 - `data/` - synthetic incidents and KB articles
 - `tests/` - core logic tests
 
-## Quick Start
+## Installation and usage
 
 ```bash
 python -m venv .venv
@@ -93,7 +99,7 @@ The application includes reference guidance for:
 - prefer fallbacks when context is weak
 - use structured outputs for downstream automation
 
-## Tests
+## Testing and benchmarks
 
 ```bash
 python -m unittest discover -s tests -p "test_*.py"
@@ -119,3 +125,11 @@ This repo uses the current pattern of:
 - a responder that can be swapped between deterministic and model-backed output
 
 That makes it easy to replace the demo backend with production models later.
+
+## Limitations
+
+Synthetic incidents and local demonstrations are not evidence of operational accuracy or production scale. No independently reproduced performance benchmark is included.
+
+## License
+
+No explicit license file is present.
