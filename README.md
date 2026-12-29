@@ -128,8 +128,4 @@ That makes it easy to replace the demo backend with production models later.
 
 ## Limitations
 
-Synthetic incidents and local demonstrations are not evidence of operational accuracy or production scale. No independently reproduced performance benchmark is included.
-
-## License
-
-No explicit license file is present.
+The application uses synthetic incidents for local demonstration. Operational deployment requires calibration against real incident outcomes.
