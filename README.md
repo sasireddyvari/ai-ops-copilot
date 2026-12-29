@@ -1,8 +1,8 @@
 # AI Operations Copilot
 
-An end-to-end enterprise AI demo for incident triage, root-cause reasoning, and next-action recommendations.
+An incident-triage reference application for operational signal extraction, knowledge retrieval, SLA risk scoring and recommended next actions. It uses synthetic incident data and supports offline execution.
 
-The repository is intentionally built to feel like a real internal platform:
+## Components
 
 - FastAPI backend
 - Streamlit front end
@@ -11,24 +11,6 @@ The repository is intentionally built to feel like a real internal platform:
 - Optional local Transformers backend
 - Synthetic but realistic telecom / IT operations data
 - Tests for the core logic
-
-## Why this project
-
-This is the kind of project that maps directly to your background:
-
-- incident triage
-- NOC / ITSM automation
-- telecom operations
-- root-cause assistance
-- SLA risk analysis
-- business-friendly action recommendations
-
-It also gives you a strong story on GitHub:
-
-- enterprise value
-- agentic AI patterns
-- production-style structure
-- practical deployment thinking
 
 ## What the copilot does
 
@@ -56,7 +38,7 @@ flowchart LR
   F --> I[JSON API]
 ```
 
-## Repo Layout
+## Repository structure
 
 - `src/agentic_ops_copilot/engine.py` - core orchestration and analysis
 - `src/agentic_ops_copilot/graph_app.py` - optional LangGraph workflow
@@ -100,9 +82,9 @@ COPILOT_BACKEND=transformers COPILOT_TRANSFORMERS_MODEL=distilgpt2 python -m age
 
 If you have a GPU, you can swap the local model backend to a vLLM-served endpoint for better throughput. The repository includes comments showing where that adapter would plug in.
 
-## Agentic AI tips included in the code
+## Engineering patterns
 
-The app exposes a built-in set of practical tips for building agentic AI systems well:
+The application includes reference guidance for:
 
 - keep tool outputs small and typed
 - separate retrieval from reasoning
@@ -110,7 +92,6 @@ The app exposes a built-in set of practical tips for building agentic AI systems
 - measure latency and cost per node
 - prefer fallbacks when context is weak
 - use structured outputs for downstream automation
-- add comments for GPU / vLLM swaps in the model layer
 
 ## Tests
 
