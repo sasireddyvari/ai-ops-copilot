@@ -35,7 +35,7 @@ flowchart LR
   F --> I[JSON API]
 ```
 
-## Advantages and trade-offs
+## Execution design
 
 Rule-based signal extraction and SLA scoring are separated from response composition. The default responder works without a model call, while an optional local model can compose responses. Retrieval and severity estimates are based on demo data and rules, not validated incident outcomes.
 
@@ -110,16 +110,6 @@ Synthetic incident scenarios:
 - billing delays
 - authentication latency
 - release-related incidents
-
-## Notes on LangChain and LangGraph
-
-This repo uses the current pattern of:
-
-- tool functions for retrieval and policy checks
-- graph orchestration for the step-by-step flow
-- a responder that can be swapped between deterministic and model-backed output
-
-The responder interface supports replacing the default rule-based backend with a model-backed implementation.
 
 ## Limitations
 
