@@ -1,18 +1,13 @@
 # AI Operations Copilot
 
-An incident-triage reference application for operational signal extraction, knowledge retrieval, SLA risk scoring and recommended next actions. It uses synthetic incident data and supports offline execution.
+An incident-triage application for operational signal extraction, knowledge retrieval, SLA risk scoring and recommended next actions. It uses synthetic incident data and supports offline execution.
 
-**Status:** Application reference prototype.
+## Implemented capabilities
 
-## Core capabilities
-
-- FastAPI backend
-- Streamlit front end
-- LangGraph orchestration layer
-- LangChain-style tools
-- Optional local Transformers backend
-- Synthetic but realistic telecom / IT operations data
-- Tests for the core logic
+- Developed incident triage, signal extraction, similarity retrieval and rule-based SLA risk scoring.
+- Integrated optional LangGraph orchestration with deterministic and Transformers-backed response composition.
+- Built FastAPI and Streamlit interfaces for incident analysis and recommended actions.
+- Included synthetic operational datasets and automated core-logic tests.
 
 ## Problem and approach
 
@@ -51,7 +46,7 @@ Rule-based signal extraction and SLA scoring are separated from response composi
 - `src/agentic_ops_copilot/llm_backends.py` - rule-based and Transformers-backed responders
 - `src/agentic_ops_copilot/retrieval.py` - lightweight ranking and signal extraction
 - `src/agentic_ops_copilot/api.py` - FastAPI service
-- `src/agentic_ops_copilot/streamlit_app.py` - front-end demo
+- `src/agentic_ops_copilot/streamlit_app.py` - front-end application
 - `data/` - synthetic incidents and KB articles
 - `tests/` - core logic tests
 
@@ -78,7 +73,7 @@ streamlit run src/agentic_ops_copilot/streamlit_app.py
 
 ## Optional local model mode
 
-By default the demo uses a rule-based responder so the repository stays usable offline and easy to understand.
+By default the application uses a rule-based responder so the repository stays usable offline and easy to understand.
 
 If you install `transformers`, you can switch to a local text-generation backend:
 
@@ -86,11 +81,11 @@ If you install `transformers`, you can switch to a local text-generation backend
 COPILOT_BACKEND=transformers COPILOT_TRANSFORMERS_MODEL=distilgpt2 python -m agentic_ops_copilot.cli --sample 1
 ```
 
-If you have a GPU, you can swap the local model backend to a vLLM-served endpoint for better throughput. The repository includes comments showing where that adapter would plug in.
+A vLLM-served endpoint can be integrated through a separate backend adapter.
 
 ## Engineering patterns
 
-The application includes reference guidance for:
+Engineering patterns covered by the application:
 
 - keep tool outputs small and typed
 - separate retrieval from reasoning
@@ -99,15 +94,15 @@ The application includes reference guidance for:
 - prefer fallbacks when context is weak
 - use structured outputs for downstream automation
 
-## Testing and benchmarks
+## Testing
 
 ```bash
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-## Demo data
+## Incident data
 
-The sample data is designed to feel realistic:
+Synthetic incident scenarios:
 
 - packet loss
 - alarm floods
@@ -124,8 +119,8 @@ This repo uses the current pattern of:
 - graph orchestration for the step-by-step flow
 - a responder that can be swapped between deterministic and model-backed output
 
-That makes it easy to replace the demo backend with production models later.
+The responder interface supports replacing the default rule-based backend with a model-backed implementation.
 
 ## Limitations
 
-The application uses synthetic incidents for local demonstration. Operational deployment requires calibration against real incident outcomes.
+The application uses synthetic incidents. Operational deployment requires calibration against real incident outcomes.
